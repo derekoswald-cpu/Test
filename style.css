@@ -1,0 +1,331 @@
+/* ============================================================
+   Fart Analyzer 3000 — Styles
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0d0d1a;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+#app {
+  max-width: 660px;
+  width: 100%;
+}
+
+/* ---- Header ---- */
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 2rem;
+  background: linear-gradient(135deg, #00d4ff, #7c3aed, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ---- Status bar ---- */
+#status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  background: #151528;
+  border-radius: 8px;
+}
+
+.status-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.offline { background: #555; }
+.status-dot.online { background: #22c55e; box-shadow: 0 0 6px #22c55e; animation: pulse-dot 1.5s infinite; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ---- Visualizers ---- */
+#visualizer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+canvas {
+  width: 100%;
+  border-radius: 6px;
+  background: #1a1a2e;
+}
+
+#level-meter {
+  height: 8px;
+  background: #222;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#level-fill {
+  height: 100%;
+  width: 0%;
+  background: #22c55e;
+  border-radius: 4px;
+  transition: width 0.05s linear, background 0.15s;
+}
+
+/* ---- Controls ---- */
+#controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+.btn:active { transform: scale(0.96); }
+.btn:disabled { opacity: 0.3; cursor: default; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) { background: #ef4444; }
+
+/* ---- Detection indicator ---- */
+#detection-indicator {
+  text-align: center;
+  margin-bottom: 16px;
+  padding: 14px;
+  background: rgba(234, 179, 8, 0.1);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  border-radius: 8px;
+  font-weight: 600;
+  color: #eab308;
+  position: relative;
+  animation: glow-border 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes glow-border {
+  from { border-color: rgba(234, 179, 8, 0.3); }
+  to { border-color: rgba(234, 179, 8, 0.7); }
+}
+
+.pulse-ring {
+  display: inline-block;
+  width: 12px; height: 12px;
+  background: #eab308;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+  animation: pulse-ring-anim 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse-ring-anim {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ---- Results ---- */
+#results {
+  background: #151528;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+#results h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+}
+
+#score-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.big-score {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.score-max {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+#grade-badge {
+  font-size: 2rem;
+  font-weight: 800;
+  width: 60px; height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #333;
+  color: #fff;
+}
+
+.grade-S { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+.grade-Aplus { background: #22c55e; color: #000; }
+.grade-A { background: #3b82f6; }
+.grade-Bplus { background: #6366f1; }
+.grade-B { background: #8b5cf6; }
+.grade-C { background: #a855f7; }
+.grade-D { background: #6b7280; }
+.grade-F { background: #374151; color: #999; }
+
+/* ---- Sub scores ---- */
+#sub-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-row label {
+  width: 110px;
+  font-size: 0.85rem;
+  color: #aaa;
+  text-align: right;
+}
+
+.bar-track {
+  flex: 1;
+  height: 14px;
+  background: #222;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #3b82f6, #7c3aed);
+  transition: width 0.5s ease-out;
+  width: 0%;
+}
+
+.score-val {
+  width: 50px;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* ---- Description ---- */
+#description-box {
+  background: #1a1a2e;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+#description-box h3 {
+  font-size: 0.9rem;
+  color: #7c3aed;
+  margin-bottom: 8px;
+}
+
+#description-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+/* ---- Raw stats ---- */
+#raw-stats {
+  margin-bottom: 16px;
+}
+
+#raw-stats h3 {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+#raw-stats table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#raw-stats td {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #222;
+}
+
+#raw-stats td:first-child { color: #888; }
+#raw-stats td:last-child { color: #bbb; text-align: right; font-family: 'Courier New', monospace; }
+
+/* ---- History ---- */
+#history-section h3 {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.history-item {
+  display: flex;
+  gap: 12px;
+  padding: 6px 8px;
+  border-bottom: 1px solid #1e1e35;
+  font-size: 0.8rem;
+}
+
+.hist-time { color: #666; min-width: 80px; }
+.hist-score { color: #7c3aed; font-weight: 600; min-width: 90px; }
+.hist-detail { color: #888; }
+
+/* ---- Hidden ---- */
+.hidden { display: none !important; }
+
+/* ---- Responsive ---- */
+@media (max-width: 500px) {
+  header h1 { font-size: 1.5rem; }
+  .big-score { font-size: 2.5rem; }
+  .score-row label { width: 80px; font-size: 0.75rem; }
+  .btn { padding: 10px 18px; font-size: 0.9rem; }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fart Analyzer 3000</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Fart Analyzer 3000</h1>
+      <p class="subtitle">Professional-Grade Flatulence Assessment</p>
+    </header>
+
+    <div id="status-bar">
+      <span id="mic-status" class="status-dot offline"></span>
+      <span id="mic-label">Microphone Off</span>
+    </div>
+
+    <div id="visualizer-section">
+      <canvas id="waveform" width="600" height="120"></canvas>
+      <canvas id="spectrum" width="600" height="120"></canvas>
+      <div id="level-meter">
+        <div id="level-fill"></div>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button id="btn-start" class="btn btn-primary">Start Listening</button>
+      <button id="btn-stop" class="btn btn-danger" disabled>Stop</button>
+    </div>
+
+    <div id="detection-indicator" class="hidden">
+      <div class="pulse-ring"></div>
+      <span>Sound Detected — Analyzing...</span>
+    </div>
+
+    <div id="results" class="hidden">
+      <h2>Analysis Results</h2>
+      <div id="score-card">
+        <div class="big-score">
+          <span id="total-score">0</span><span class="score-max">/100</span>
+        </div>
+        <div id="grade-badge">?</div>
+      </div>
+
+      <div id="sub-scores">
+        <div class="score-row">
+          <label>Volume</label>
+          <div class="bar-track"><div class="bar-fill" id="bar-volume"></div></div>
+          <span class="score-val" id="val-volume">0</span>
+        </div>
+        <div class="score-row">
+          <label>Duration</label>
+          <div class="bar-track"><div class="bar-fill" id="bar-duration"></div></div>
+          <span class="score-val" id="val-duration">0</span>
+        </div>
+        <div class="score-row">
+          <label>Tonal Quality</label>
+          <div class="bar-track"><div class="bar-fill" id="bar-tonal"></div></div>
+          <span class="score-val" id="val-tonal">0</span>
+        </div>
+        <div class="score-row">
+          <label>Uniqueness</label>
+          <div class="bar-track"><div class="bar-fill" id="bar-unique"></div></div>
+          <span class="score-val" id="val-unique">0</span>
+        </div>
+      </div>
+
+      <div id="description-box">
+        <h3>Official Assessment</h3>
+        <p id="description-text"></p>
+      </div>
+
+      <div id="raw-stats">
+        <h3>Raw Measurements</h3>
+        <table>
+          <tr><td>Peak dB (relative)</td><td id="stat-db">—</td></tr>
+          <tr><td>Duration</td><td id="stat-duration">—</td></tr>
+          <tr><td>Dominant Frequency</td><td id="stat-freq">—</td></tr>
+          <tr><td>Spectral Centroid</td><td id="stat-centroid">—</td></tr>
+          <tr><td>Spectral Entropy</td><td id="stat-entropy">—</td></tr>
+          <tr><td>Frequency Spread</td><td id="stat-spread">—</td></tr>
+          <tr><td>Temporal Variance</td><td id="stat-variance">—</td></tr>
+        </table>
+      </div>
+
+      <div id="history-section">
+        <h3>Session History</h3>
+        <div id="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="analyzer.js"></script>
+</body>
+</html>
